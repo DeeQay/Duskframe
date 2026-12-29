@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Vignette Wall</string>
+
+    <!-- Home -->
+    <string name="home_title">Vignette Wall</string>
+    <string name="pick_photo">Pick photo</string>
+    <string name="settings">Settings</string>
+    <string name="empty_home_hint">Pick any photo to crop, vignette, and set as your wallpaper.</string>
+    <string name="selected_count">%1$s selected</string>
+    <string name="delete">Delete</string>
+    <string name="duplicate">Duplicate</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm">Confirm</string>
+    <string name="save">Save</string>
+    <string name="rename">Rename</string>
+    <string name="close">Close</string>
+    <string name="back">Back</string>
+    <string name="retry">Retry</string>
+    <string name="open">Open</string>
+    <string name="corrupt_project_title">Unavailable project</string>
+    <string name="delete_projects_title">Delete projects?</string>
+    <string name="delete_projects_message">Delete %1$s selected project(s)? This cannot be undone.</string>
+
+    <!-- Editor top bar & menu -->
+    <string name="undo">Undo</string>
+    <string name="redo">Redo</string>
+    <string name="original_badge">Original</string>
+    <string name="fullscreen_preview">Fullscreen preview</string>
+    <string name="close_fullscreen">Close fullscreen preview</string>
+    <string name="more_options">More options</string>
+    <string name="save_as_preset">Save as preset</string>
+    <string name="set_as_default_look">Set as Default Look</string>
+    <string name="reset_all">Reset all</string>
+    <string name="project_info">Info</string>
+    <string name="info_screen_size">Screen size: %1$s × %2$s px</string>
+    <string name="info_output_size">Output size: %1$s × %2$s px</string>
+    <string name="info_source_size">Source resolution: %1$s × %2$s px</string>
+    <string name="apply">Apply</string>
+
+    <!-- Editor tabs -->
+    <string name="tab_crop">Crop</string>
+    <string name="tab_vignette">Vignette</string>
+    <string name="tab_blur">Blur</string>
+    <string name="tab_adjust">Adjust</string>
+    <string name="tab_subject">Subject</string>
+    <string name="tab_presets">Presets</string>
+    <string name="sheet_handle_desc">Sheet handle</string>
+    <string name="sheet_state_collapsed">Collapsed</string>
+    <string name="sheet_state_default">Default</string>
+    <string name="sheet_state_expanded">Expanded</string>
+    <string name="sheet_action_expand">Expand</string>
+    <string name="sheet_action_collapse">Collapse</string>
+
+    <!-- Crop tab -->
+    <string name="aspect_9_20">9:20</string>
+    <string name="aspect_20_9">20:9</string>
+    <string name="aspect_9_16">9:16</string>
+    <string name="aspect_16_9">16:9</string>
+    <string name="aspect_4_5">4:5</string>
+    <string name="aspect_5_4">5:4</string>
+    <string name="aspect_1_1">1:1</string>
+    <string name="aspect_original">Original</string>
+    <string name="switch_to_landscape">Switch to landscape</string>
+    <string name="switch_to_portrait">Switch to portrait</string>
+    <string name="non_screen_aspect_hint">Use 9:20 portrait to set as wallpaper</string>
+    <string name="label_zoom">Zoom</string>
+    <string name="label_straighten">Straighten</string>
+    <string name="rotate_90">Rotate 90°</string>
+    <string name="flip_horizontal">Flip horizontal</string>
+    <string name="smart_fit">Smart fit</string>
+    <string name="center">Center</string>
+    <string name="low_res_chip">Low resolution: upscaled %1$s×</string>
+
+    <!-- Vignette tab -->
+    <string name="vignette_enabled">Vignette</string>
+    <string name="shape_oval">Oval</string>
+    <string name="shape_circle">Circle</string>
+    <string name="label_strength">Strength</string>
+    <string name="label_size">Size</string>
+    <string name="label_feather">Feather</string>
+    <string name="label_roundness">Roundness</string>
+    <string name="label_stretch">Stretch</string>
+    <string name="on_face">On face</string>
+    <string name="on_face_disabled_no_face">No face detected</string>
+    <string name="on_face_disabled_outside">Face is outside the frame</string>
+    <string name="vignette_color">Color</string>
+    <string name="color_custom">Custom</string>
+    <string name="label_hue">Hue</string>
+    <string name="label_saturation">Saturation</string>
+    <string name="label_brightness">Brightness</string>
+    <string name="hex_color">Hex</string>
+    <string name="invalid_hex">Enter a 6-digit hex color (e.g. #1A1A1A)</string>
+
+    <!-- Blur tab -->
+    <string name="blur_enabled">Blur</string>
+    <string name="label_blur_amount">Amount</string>
+    <string name="linked_to_vignette">Linked to vignette</string>
+    <string name="label_blur_size">Blur size</string>
+    <string name="label_blur_feather">Blur feather</string>
+
+    <!-- Adjust tab -->
+    <string name="label_contrast">Contrast</string>
+    <string name="label_shadows">Shadows</string>
+    <string name="label_highlights">Highlights</string>
+    <string name="label_warmth">Warmth</string>
+    <string name="target_image">Image</string>
+    <string name="target_subject">Subject</string>
+    <string name="target_background">Background</string>
+    <string name="no_subject_detected">No subject detected</string>
+    <string name="target_edited_switch_to">%1$s edited. Switch to %1$s</string>
+    <string name="edge_settings">Edge settings</string>
+    <string name="reset_target">Reset %1$s</string>
+
+    <!-- Subject tab -->
+    <string name="subject_status_finding">Finding subject</string>
+    <string name="subject_status_found">Subject found</string>
+    <string name="subject_status_none">No subject found</string>
+    <string name="subject_status_downloading">Downloading model</string>
+    <string name="subject_status_unavailable">Not available on this device</string>
+    <string name="protect_from_vignette">Protect from vignette</string>
+    <string name="protect_from_blur">Protect from blur</string>
+    <string name="keep_subject_bright">Keep subject bright</string>
+    <string name="keep_subject_sharp">Keep subject sharp</string>
+    <string name="mask_settings">Mask settings</string>
+    <string name="label_edge_softness">Edge softness</string>
+    <string name="show_mask">Show mask</string>
+    <string name="subject_controls_disabled_hint">Controls are unavailable until a subject mask is detected.</string>
+    <string name="section_background">Background</string>
+    <string name="section_edge">Edge</string>
+    <string name="label_bg_fill_color">Fill color</string>
+    <string name="color_none">None</string>
+    <string name="label_edge_shift">Edge shift</string>
+    <string name="label_edge_cleanup">Edge cleanup</string>
+
+    <!-- Presets & Default Look -->
+    <string name="my_edit">My edit</string>
+    <string name="edited_badge">Edited</string>
+    <string name="label_intensity">Intensity</string>
+    <string name="preset_intensity_disabled_none">Not available for None</string>
+    <string name="preset_intensity_disabled_my_edit">Not available for My edit</string>
+    <string name="preset_intensity_disabled_no_preset">Select a preset to adjust intensity</string>
+    <string name="preset_intensity_disabled_edited">Edited manually — tap a preset to adjust</string>
+    <string name="preset_intensity_disabled_bg_fill">Not available with background fill</string>
+    <string name="save_current_as_preset">Save current as preset</string>
+    <string name="preset_name">Preset name</string>
+    <string name="preset_name_empty_error">Name cannot be empty</string>
+    <string name="preset_name_duplicate_error">A preset with that name already exists</string>
+    <string name="rename_preset">Rename preset</string>
+    <string name="delete_preset_title">Delete preset?</string>
+    <string name="delete_preset_message">Delete preset \"%1$s\"?</string>
+    <string name="set_default_look_title">Set as Default Look?</string>
+    <string name="set_default_look_message">New imports will start with these settings:\n• Vignette\n• Blur\n• Adjustments\n• Subject protection\n\nCrop and geometry are not included.</string>
+    <string name="share">Share</string>
+    <string name="share_preset_title">Share preset</string>
+    <string name="import_preset">Import preset</string>
+    <string name="share_my_edit_hint">After sharing, this edit will also be saved on this device as the named preset.</string>
+    <string name="preset_imported">Imported preset \"%1$s\"</string>
+    <string name="preset_import_failed">Could not import preset. The file may be invalid or unsupported.</string>
+    <string name="preset_share_failed">Could not prepare preset for sharing.</string>
+    <string name="shared_preset_default_name">Shared Preset</string>
+
+    <!-- Numeric dialog & slider actions -->
+    <string name="enter_value_range">Enter a value between %1$s and %2$s</string>
+    <string name="invalid_number">Invalid number</string>
+    <string name="action_reset_to_default">Reset to default</string>
+    <string name="action_enter_value">Enter value</string>
+
+    <!-- Apply sheet & export -->
+    <string name="apply_title">Apply wallpaper</string>
+    <string name="set_home_screen">Set as Home screen</string>
+    <string name="set_lock_screen">Set as Lock screen</string>
+    <string name="set_both_screens">Set as Both</string>
+    <string name="save_to_gallery">Save to gallery</string>
+    <string name="share_image">Share image</string>
+    <string name="wallpaper_set_home">Set as Home screen</string>
+    <string name="wallpaper_set_lock">Set as Lock screen</string>
+    <string name="wallpaper_set_both">Set as Home and Lock screen</string>
+    <string name="share_image_failed">Could not share image: %1$s</string>
+
+    <!-- Settings & Diagnostics -->
+    <string name="settings_title">Settings</string>
+    <string name="setting_default_look">Default Look</string>
+    <string name="reset_to_none">Reset to None</string>
+    <string name="setting_auto_look">Auto-Look on import</string>
+    <string name="setting_auto_look_desc">Apply Default Look automatically to new photos</string>
+    <string name="setting_smart_crop">Smart crop</string>
+    <string name="setting_smart_crop_desc">Center automatically on faces or the main subject</string>
+    <string name="setting_export_format">Export format</string>
+    <string name="format_jpeg_95">JPEG (95%)</string>
+    <string name="format_png">PNG (Lossless)</string>
+    <string name="setting_haptics">Haptics</string>
+    <string name="setting_haptics_desc">Tactile feedback when sliders snap to reset values</string>
+    <string name="setting_storage_used">Storage used by projects</string>
+    <string name="delete_all_projects">Delete all projects</string>
+    <string name="delete_all_projects_title">Delete all projects?</string>
+    <string name="delete_all_projects_message">Remove all %1$s saved projects? This cannot be undone.</string>
+    <string name="diagnostics_title">Diagnostics</string>
+    <string name="run_diagnostics">Run diagnostics</string>
+    <string name="running_diagnostics_pct">Running diagnostics… %1$d%%</string>
+    <string name="copy_report">Copy report</string>
+    <string name="report_copied">Diagnostics report copied</string>
+    <string name="analyze_photo">Analyze photo</string>
+    <string name="analyzing_photo">Analyzing photo…</string>
+    <string name="load_synthetic_photo">Load synthetic test photo</string>
+    <string name="pass">PASS</string>
+    <string name="fail">FAIL</string>
+    <string name="info_status">INFO</string>
+    <string name="details">Details</string>
+    <string name="last_crash_title">Last crash</string>
+    <string name="copy_crash_log">Copy crash log</string>
+    <string name="crash_log_copied">Crash log copied</string>
+    <string name="clear">Clear</string>
+    <string name="test_crash">Test crash</string>
+
+    <!-- Errors -->
+    <string name="shader_compile_error">Shader compile error</string>
+</resources>

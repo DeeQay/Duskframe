@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Sky: <rect width="108" height="60" fill="url(#sky)"/> -->
+    <path android:pathData="M0,0H108V60H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="0"
+                android:startY="0"
+                android:endX="0"
+                android:endY="60">
+                <item android:offset="0" android:color="#FF2A1060" />
+                <item android:offset="0.5" android:color="#FFFF3F7A" />
+                <item android:offset="1" android:color="#FFFFA040" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Sun glow: <rect width="108" height="108" fill="url(#sg)"/> -->
+    <path android:pathData="M0,0H108V108H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="54"
+                android:centerY="60"
+                android:gradientRadius="16">
+                <item android:offset="0" android:color="#BFFFD27A" />
+                <item android:offset="1" android:color="#00FFD27A" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Sun: <circle cx="54" cy="60" r="7" fill="#FFF2C8"/> -->
+    <path
+        android:fillColor="#FFFFF2C8"
+        android:pathData="M47,60a7,7 0 1,0 14,0a7,7 0 1,0 -14,0Z" />
+
+    <!-- Water: <rect y="60" width="108" height="48" fill="url(#w)"/> -->
+    <path android:pathData="M0,60H108V108H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="0"
+                android:startY="60"
+                android:endX="0"
+                android:endY="108">
+                <item android:offset="0" android:color="#FFFF6A50" />
+                <item android:offset="0.35" android:color="#FF9A2A6A" />
+                <item android:offset="1" android:color="#FF14072C" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Water reflection bars -->
+    <path
+        android:fillColor="#FFFFF2C8"
+        android:fillAlpha="0.9"
+        android:pathData="M47.25,63H60.75A0.75,0.75 0 0,1 60.75,64.5H47.25A0.75,0.75 0 0,1 47.25,63Z" />
+    <path
+        android:fillColor="#FFFFF2C8"
+        android:fillAlpha="0.6"
+        android:pathData="M50.15,67H57.85A0.65,0.65 0 0,1 57.85,68.3H50.15A0.65,0.65 0 0,1 50.15,67Z" />
+    <path
+        android:fillColor="#FFFFF2C8"
+        android:fillAlpha="0.35"
+        android:pathData="M52.55,70.6H55.45A0.55,0.55 0 0,1 55.45,71.7H52.55A0.55,0.55 0 0,1 52.55,70.6Z" />
+
+    <!-- Elliptical vignette: scale(0.8, 1) around (54, 54) -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.8"
+        android:scaleY="1">
+        <path android:pathData="M-13.5,0H121.5V108H-13.5Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="radial"
+                    android:centerX="54"
+                    android:centerY="54"
+                    android:gradientRadius="36">
+                    <item android:offset="0" android:color="#00000000" />
+                    <item android:offset="0.5" android:color="#00000000" />
+                    <item android:offset="0.85" android:color="#CC000000" />
+                    <item android:offset="1" android:color="#FF000000" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+</vector>

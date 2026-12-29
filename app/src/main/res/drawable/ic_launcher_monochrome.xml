@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Half-circle sun above horizon + 3 bars scaled 1.8x around (54, 58), inside 66dp safe zone -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M41.4,61.6A12.6,12.6 0 0,1 66.6,61.6Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M41.85,67H66.15A1.35,1.35 0 0,1 66.15,69.7H41.85A1.35,1.35 0 0,1 41.85,67Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M47.07,74.2H60.93A1.17,1.17 0 0,1 60.93,76.54H47.07A1.17,1.17 0 0,1 47.07,74.2Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M51.39,80.68H56.61A0.99,0.99 0 0,1 56.61,82.66H51.39A0.99,0.99 0 0,1 51.39,80.68Z" />
+</vector>
