@@ -48,7 +48,11 @@ data class LoadedProject(
 
 class ProjectRepository(private val context: Context) {
 
-    private val writeLock = Any()
+    companion object {
+        // Shared across all ProjectRepository instances so AtomicFile.openRead()
+        // cannot delete another instance's in-flight .new temp file during a write.
+        private val writeLock = Any()
+    }
 
     private val projectsDir: File
         get() = File(context.filesDir, "projects").apply { mkdirs() }
