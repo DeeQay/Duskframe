@@ -84,7 +84,7 @@ You can save your own presets and share them as a file. That file contains only 
 
 ## Install
 
-There is no ready-made download yet. For now you need to build the app yourself, as described below.
+Download the APK from the [latest release](https://github.com/DeeQay/Duskframe/releases/latest) and install it on your phone. You can also build the app yourself, as described below.
 
 ---
 
