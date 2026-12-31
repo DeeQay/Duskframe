@@ -1,5 +1,5 @@
 {
-  "name": "Vignette Wall",
+  "name": "Duskframe",
   "description": "Android wallpaper editor with oval vignette, outer blur, and smart crop.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "Vignette Wall"
+rootProject.name = "Duskframe"
 
 include(":app")

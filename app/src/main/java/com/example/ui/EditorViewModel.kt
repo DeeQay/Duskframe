@@ -1703,7 +1703,7 @@ class EditorViewModel(
                     format = ready.exportFormat
                 )
                 progressTimer.cancel()
-                _exportState.value = ExportUiState.Success("Saved to Pictures/Vignette Wall", res.uri)
+                _exportState.value = ExportUiState.Success("Saved to Pictures/Duskframe", res.uri)
             } catch (ce: CancellationException) {
                 progressTimer.cancel()
                 throw ce
@@ -2376,7 +2376,7 @@ class EditorViewModel(
             val ext = if (format == ExportFormat.PNG) "png" else "jpg"
             val mime = if (format == ExportFormat.PNG) "image/png" else "image/jpeg"
             val timestamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
-            return File(shareDir, "VW_$timestamp.$ext") to mime
+            return File(shareDir, "DF_$timestamp.$ext") to mime
         }
 
         internal suspend fun preparePresetThumbnailInputs(

@@ -233,7 +233,7 @@ fun SettingsScreen(
                     onCopyCrashLog = {
                         val crashText = lastCrash?.fullText ?: return@DiagnosticsCard
                         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                        clipboard.setPrimaryClip(ClipData.newPlainText("Vignette Wall Crash Log", crashText))
+                        clipboard.setPrimaryClip(ClipData.newPlainText("Duskframe Crash Log", crashText))
                         viewModel.showMessage(crashCopiedMsg)
                     },
                     onClearCrashLog = { viewModel.clearLastCrash() },
@@ -243,7 +243,7 @@ fun SettingsScreen(
                         val screenSize = ScreenMetrics.getPortraitScreenSize(context)
                         val text = viewModel.buildFullReportText(screenSize)
                         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                        clipboard.setPrimaryClip(ClipData.newPlainText("Vignette Wall Diagnostics", text))
+                        clipboard.setPrimaryClip(ClipData.newPlainText("Duskframe Diagnostics", text))
                         viewModel.showMessage(copiedMsg)
                     },
                     onAnalyzePhoto = {

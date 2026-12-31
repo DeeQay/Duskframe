@@ -366,7 +366,7 @@ object DiagnosticsModels {
         val envType = if (emulator) "Emulator" else "Physical device"
 
         val sb = StringBuilder()
-        sb.appendLine("Vignette Wall Diagnostics Report")
+        sb.appendLine("Duskframe Diagnostics Report")
         sb.appendLine("Device: ${Build.MANUFACTURER} ${Build.MODEL} ($envType)")
         sb.appendLine("Android: ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
         sb.appendLine("App version: $versionName ($versionCode)")

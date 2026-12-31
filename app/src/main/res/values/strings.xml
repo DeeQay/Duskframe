@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Vignette Wall</string>
+    <string name="app_name">Duskframe</string>
 
     <!-- Home -->
-    <string name="home_title">Vignette Wall</string>
+    <string name="home_title">Duskframe</string>
     <string name="pick_photo">Pick photo</string>
     <string name="settings">Settings</string>
     <string name="empty_home_hint">Pick any photo to crop, vignette, and set as your wallpaper.</string>
