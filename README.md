@@ -112,7 +112,7 @@ keytool -genkeypair -keystore debug.keystore -alias androiddebugkey \
 ./gradlew assembleDebug
 ```
 
-The APK is then at `app/build/outputs/apk/debug/app-debug.apk` and is about 180 MB. Install it on a connected phone:
+The APK is then at `app/build/outputs/apk/debug/app-debug.apk`. Install it on a connected phone:
 
 ```bash
 adb install -r app/build/outputs/apk/debug/app-debug.apk
@@ -126,9 +126,9 @@ Release builds need your own signing key, set through `KEYSTORE_PATH`, `STORE_PA
 ./gradlew testDebugUnitTest
 ```
 
-There are 160 unit tests. Run them on Linux, because some of them currently fail on Windows.
+Run the unit tests on Linux, because some of them currently fail on Windows.
 
-The app can also test itself on a real phone. **Settings > Diagnostics** runs 35 checks for rendering, crop, import, export, detection, speed and memory, and creates a report you can copy.
+The app can also test itself on a real phone. **Settings > Diagnostics** runs checks for rendering, crop, import, export, detection, speed and memory, and creates a report you can copy.
 
 ## How it works
 
@@ -157,4 +157,4 @@ Everything is in `app/src/main/java/com/example/`:
 
 **Storage:** Each project is a folder with the source photo, JSON files, masks and a thumbnail. User presets are stored as JSON and settings in Preferences DataStore. Shared presets are JSON files ending in `.vwpreset`.
 
-**Main versions:** Kotlin 2.4.21, Android Gradle Plugin 9.1.1, Gradle 9.3.1, min SDK 33, target SDK 36, ML Kit Face Detection 16.1.7, Subject Segmentation 16.0.0-beta1, Selfie Segmentation 16.0.0-beta6.
+**Versions:** Library and tool versions are in `gradle/libs.versions.toml`, SDK versions in `app/build.gradle.kts`.
