@@ -885,7 +885,7 @@ class Pixel9DiagnosticsRegressionTest {
     } }
 
     @Test
-    fun `15e live slider drag formats single INFO line and does not change pass totals`() { runBlocking {
+    fun `15e live slider drag passes below 25 ms p95 and counts in pass totals`() { runBlocking {
         val statsA11y = SweepPerfStats(
             durationsMs = List(117) { 10.0f } + listOf(17.5f, 18.0f, 24.25f),
             accessibilityEnabled = true,
@@ -907,17 +907,24 @@ class Pixel9DiagnosticsRegressionTest {
             ): SweepPerfStats = stats
         }
 
-        val check15e = PerformanceTestRunner.runLiveSliderDragPerf(hostFor(statsA11y))
+        val check15e = PerformanceTestRunner.runLiveSliderDragPerf(hostFor(statsA11y), emulator = false)
         assertEquals("15e. Live slider drag", check15e.name)
-        assertTrue(check15e.isAdvisoryOnly)
+        assertFalse(check15e.isAdvisoryOnly)
         assertTrue(check15e.passed)
+        val justBelow = statsA11y.copy(durationsMs = List(120) { 24.9f })
+        val atLimit = statsA11y.copy(durationsMs = List(120) { 25.0f })
+        assertTrue(PerformanceTestRunner.runLiveSliderDragPerf(hostFor(justBelow), emulator = false).passed)
+        val slow = PerformanceTestRunner.runLiveSliderDragPerf(hostFor(atLimit), emulator = false)
+        assertFalse(slow.passed)
+        assertFalse(slow.isAdvisoryOnly)
+        assertTrue(PerformanceTestRunner.runLiveSliderDragPerf(hostFor(atLimit), emulator = true).isAdvisoryOnly)
         assertFalse('\n' in check15e.detail)
         assertEquals(
-            "p95=10.00 ms, max=24.25 ms, >16.7ms=3, layoutP95=0.00 ms, drawP95=0.00 ms, gpuP95=0.00 ms, a11y=yes, delegateMainMs=15.75",
+            "p95=10.00 ms (<25), max=24.25 ms, >16.7ms=3, layoutP95=0.00 ms, drawP95=0.00 ms, gpuP95=0.00 ms, a11y=yes, delegateMainMs=15.75",
             check15e.detail
         )
         assertEquals(
-            "p95=10.00 ms, max=24.25 ms, >16.7ms=3, layoutP95=0.00 ms, drawP95=0.00 ms, gpuP95=0.00 ms, a11y=no, delegateMainMs=0.00",
+            "p95=10.00 ms (<25), max=24.25 ms, >16.7ms=3, layoutP95=0.00 ms, drawP95=0.00 ms, gpuP95=0.00 ms, a11y=no, delegateMainMs=0.00",
             PerformanceTestRunner.formatLiveSliderDragLine(statsNoA11y)
         )
         val statsWithStages = statsNoA11y.copy(
@@ -940,7 +947,7 @@ class Pixel9DiagnosticsRegressionTest {
             }
         )
         assertEquals(
-            "p95=10.00 ms, max=24.25 ms, >16.7ms=3, layoutP95=4.20 ms, drawP95=6.10 ms, gpuP95=9.30 ms, a11y=no, delegateMainMs=0.00",
+            "p95=10.00 ms (<25), max=24.25 ms, >16.7ms=3, layoutP95=4.20 ms, drawP95=6.10 ms, gpuP95=9.30 ms, a11y=no, delegateMainMs=0.00",
             PerformanceTestRunner.formatLiveSliderDragLine(statsWithStages)
         )
 
@@ -953,16 +960,16 @@ class Pixel9DiagnosticsRegressionTest {
             screenSize = SizeInt(1080, 2400)
         )
         assertTrue(
-            "Expected 15e excluded from Overall and Performance totals in:\n$report",
-            "Overall: 2/2 PASS (Functional: 1/1, Performance: 1/1 PASS)" in report
+            "Expected 15e included in Overall and Performance totals in:\n$report",
+            "Overall: 3/3 PASS (Functional: 1/1, Performance: 2/2 PASS)" in report
         )
         assertTrue(
-            "Expected Performance section header to exclude 15e in:\n$report",
-            "=== Performance Tests (1/1 PASS) ===" in report
+            "Expected Performance section header to include 15e in:\n$report",
+            "=== Performance Tests (2/2 PASS) ===" in report
         )
         assertTrue(
-            "Expected INFO status line for 15e in:\n$report",
-            "[INFO] 15e. Live slider drag: ${check15e.detail}" in report
+            "Expected PASS status line for 15e in:\n$report",
+            "[PASS] 15e. Live slider drag: ${check15e.detail}" in report
         )
 
         composeRule.setContent {
@@ -979,8 +986,8 @@ class Pixel9DiagnosticsRegressionTest {
                 onCloseAnalysis = {}
             )
         }
-        composeRule.onNodeWithText("Performance & Stress Tests (1/1 PASS)").assertIsDisplayed()
+        composeRule.onNodeWithText("Performance & Stress Tests (2/2 PASS)").assertIsDisplayed()
         composeRule.onNodeWithText(check15e.detail).assertIsDisplayed()
-        composeRule.onNodeWithText("INFO").assertIsDisplayed()
+        composeRule.onNodeWithText("INFO").assertDoesNotExist()
     } }
 }

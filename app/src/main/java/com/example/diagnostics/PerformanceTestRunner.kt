@@ -75,7 +75,7 @@ object PerformanceTestRunner {
         record("perf_15b") { runExport12MpPerf(context, screenSize, emulator) }
         record("perf_15c") { runBlurRecomputePerf(emulator) }
         record("perf_15d") { runPickToAutoLook12MpPerf(context, emulator) }
-        record("perf_15e") { runLiveSliderDragPerf(previewCaptureHost, callbacks) }
+        record("perf_15e") { runLiveSliderDragPerf(previewCaptureHost, emulator, callbacks) }
         record("perf_16a") { runConcurrencyPerf(emulator) }
         record("perf_16b") { runMemoryLeak30ExportsPerf(context, screenSize, emulator, callbacks) }
         record("perf_16c") { runSliderStressPerf(context, screenSize, callbacks) }
@@ -483,6 +483,7 @@ object PerformanceTestRunner {
 
     internal suspend fun runLiveSliderDragPerf(
         host: PreviewCaptureHost?,
+        emulator: Boolean,
         callbacks: DiagnosticRunCallbacks? = null
     ): SelfTestCheck {
         if (host == null) {
@@ -508,12 +509,9 @@ object PerformanceTestRunner {
             if (stats.durationsMs.isEmpty()) {
                 return SelfTestCheck("15e. Live slider drag", true, "No FrameMetrics collected", isAdvisoryOnly = true)
             }
-            SelfTestCheck(
-                name = "15e. Live slider drag",
-                passed = true,
-                detail = formatLiveSliderDragLine(stats),
-                isAdvisoryOnly = true
-            )
+            val sorted = stats.durationsMs.sorted()
+            val p95 = sorted[((sorted.size - 1) * 0.95f).roundToInt().coerceIn(0, sorted.lastIndex)]
+            wrapCheck("15e. Live slider drag", p95 < 25f, formatLiveSliderDragLine(stats, sorted, p95), emulator)
         } catch (t: Throwable) {
             SelfTestCheck("15e. Live slider drag", true, "Error: ${t.message}", isAdvisoryOnly = true)
         } finally {
@@ -539,7 +537,7 @@ object PerformanceTestRunner {
         val gpuP95 = p95Of(stats.samples.map { it.gpuMs })
         return String.format(
             Locale.US,
-            "p95=%.2f ms, max=%.2f ms, >16.7ms=%d, layoutP95=%.2f ms, drawP95=%.2f ms, gpuP95=%.2f ms, a11y=%s, delegateMainMs=%.2f",
+            "p95=%.2f ms (<25), max=%.2f ms, >16.7ms=%d, layoutP95=%.2f ms, drawP95=%.2f ms, gpuP95=%.2f ms, a11y=%s, delegateMainMs=%.2f",
             p95Total,
             maxTotal,
             overBudget,
