@@ -43,10 +43,11 @@ import com.example.vision.MlVisionPipeline
 import com.example.vision.PaletteExtractor
 import com.example.vision.SubjectStatus
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
@@ -62,12 +63,15 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.math.abs
@@ -118,7 +122,10 @@ class EditorViewModel(
     val smartCropAnimateEvent: SharedFlow<Pair<Geometry, Geometry>> = _smartCropAnimateEvent.asSharedFlow()
 
     private var loadedProject: LoadedProject? = null
+    @Volatile
     private var currentMeta: ProjectMeta? = null
+    @Volatile
+    private var lastQueuedParams: EditParams? = null
     private val historyLock = Any()
     private lateinit var history: UndoHistory
 
@@ -320,6 +327,7 @@ class EditorViewModel(
                     hasSubjectMask = cachedMaskBmp != null,
                     presets = presets
                 )
+                lastQueuedParams = initialParams
                 CrashReporter.setCurrentEditParams(loaded.id, initialParams)
 
                 // Palette extraction
@@ -1805,26 +1813,59 @@ class EditorViewModel(
     @Volatile
     internal var lastSaveJob: Job? = null
 
+    private suspend fun persistProjectState(
+        seq: Long,
+        params: EditParams,
+        maskBmp: Bitmap?,
+        meta: ProjectMeta?
+    ): Boolean {
+        val latestSeq = saveSeqFor(projectId)
+        return saveMutexFor(projectId).withLock {
+            if (seq < latestSeq.get()) return@withLock false
+            projectRepo.saveParams(projectId, params)
+            if (maskDirty && maskBmp != null && !maskBmp.isRecycled) {
+                projectRepo.saveMaskBitmap(projectId, maskBmp)
+                maskDirty = false
+            }
+            val effectiveMeta = meta ?: currentMeta?.copy(updatedAt = System.currentTimeMillis())?.also {
+                currentMeta = it
+            }
+            if (effectiveMeta != null) {
+                projectRepo.saveMeta(projectId, effectiveMeta)
+            }
+            true
+        }
+    }
+
     fun saveNow() {
         val ready = _screenState.value as? EditorScreenState.Ready ?: return
         val tex = _textures.value ?: return
-        lastSaveJob = viewModelScope.launch {
-            withContext(NonCancellable) {
-                projectRepo.saveParams(projectId, ready.params)
-                val maskBmp = tex.maskBitmap
-                if (maskDirty && maskBmp != null && !maskBmp.isRecycled) {
-                    projectRepo.saveMaskBitmap(projectId, maskBmp)
-                    maskDirty = false
-                }
+        autosaveJob?.cancel()
+        metaSaveJob?.cancel()
+        thumbJob?.cancel()
+        val seq = saveSeqFor(projectId).incrementAndGet()
+        val paramsSnapshot = ready.params
+        val metaSnapshot = currentMeta?.copy(updatedAt = System.currentTimeMillis())
+        if (metaSnapshot != null) currentMeta = metaSnapshot
+        lastQueuedParams = paramsSnapshot
+        lastSaveJob = saveScope.launch {
+            persistProjectState(
+                seq = seq,
+                params = paramsSnapshot,
+                maskBmp = tex.maskBitmap,
+                meta = metaSnapshot
+            )
+            if (seq == saveSeqFor(projectId).get()) {
                 renderAndSaveProjectThumbnail(ready, tex)
-                val updated = (currentMeta ?: return@withContext).copy(updatedAt = System.currentTimeMillis())
-                currentMeta = updated
-                projectRepo.saveMeta(projectId, updated)
             }
         }
     }
 
     override fun onCleared() {
+        val ready = _screenState.value as? EditorScreenState.Ready
+        if (ready != null && (ready.params != lastQueuedParams || maskDirty || autosaveJob?.isActive == true)) {
+            saveNow()
+        }
         super.onCleared()
         exportJob?.cancel()
         OffscreenRenderQueue.cancelKind(RenderKind.EXPORT.name)
@@ -2051,19 +2092,22 @@ class EditorViewModel(
     }
 
     private fun scheduleAutosave(params: EditParams) {
+        val seq = saveSeqFor(projectId).incrementAndGet()
         autosaveJob?.cancel()
         autosaveJob = viewModelScope.launch {
             delay(500L)
             SweepJobTracker.trackSuspend("editor.autosave") {
-                projectRepo.saveParams(projectId, params)
+                if (seq < saveSeqFor(projectId).get()) return@trackSuspend
                 val maskBmp = _textures.value?.maskBitmap
-                if (maskDirty && maskBmp != null && !maskBmp.isRecycled) {
-                    projectRepo.saveMaskBitmap(projectId, maskBmp)
-                    maskDirty = false
+                val wrote = persistProjectState(
+                    seq = seq,
+                    params = params,
+                    maskBmp = maskBmp,
+                    meta = null
+                )
+                if (wrote && seq == saveSeqFor(projectId).get()) {
+                    lastQueuedParams = params
                 }
-                val updated = (currentMeta ?: return@trackSuspend).copy(updatedAt = System.currentTimeMillis())
-                currentMeta = updated
-                projectRepo.saveMeta(projectId, updated)
             }
         }
     }
@@ -2309,6 +2353,16 @@ class EditorViewModel(
     companion object {
         const val MY_EDIT_THUMB_KEY = "__my_edit__"
         internal const val PRESET_THUMB_SOURCE_MAX_DIM = 384
+
+        private val saveScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        private val projectSaveMutexes = ConcurrentHashMap<String, Mutex>()
+        private val projectSaveSeqs = ConcurrentHashMap<String, AtomicLong>()
+
+        private fun saveMutexFor(projectId: String): Mutex =
+            projectSaveMutexes.computeIfAbsent(projectId) { Mutex() }
+
+        private fun saveSeqFor(projectId: String): AtomicLong =
+            projectSaveSeqs.computeIfAbsent(projectId) { AtomicLong(0L) }
 
         internal suspend fun prepareSharedImageTarget(cacheDir: File, format: ExportFormat): Pair<File, String> {
             val shareDir = File(cacheDir, "shared_images")
