@@ -79,7 +79,7 @@ You can save your own presets and share them as a file. That file contains only 
 - **No person found?** Crop, vignette, blur and general adjustments still work. **Isolate**, **Dim background** and everything else that needs a person has no effect or is switched off.
 - **Wallpaper format:** To set a wallpaper directly, use the portrait crop that matches your screen, usually 9:20. The formats 9:16, 4:5, 1:1 and Original are for saving and sharing.
 - **Uninstalling deletes your projects.** Save finished pictures to your gallery first. Android's backup covers only your presets and settings.
-- **Name:** On your phone the app is still called "Vignette Wall", its earlier name. Saved pictures are in `Pictures/Vignette Wall`.
+- **Saved pictures** are in `Pictures/Duskframe`.
 - The app is in English and follows your light or dark theme.
 
 ## Install
