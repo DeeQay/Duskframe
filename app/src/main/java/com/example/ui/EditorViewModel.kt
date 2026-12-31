@@ -1737,11 +1737,12 @@ class EditorViewModel(
                     screenSize = screenSize,
                     maskBitmap = _textures.value?.maskBitmap
                 )
+                val resolvedFormat = WallpaperExporter.resolveFormat(ready.exportFormat, project.sourceFile)
                 val (outFile, mime) = prepareSharedImageTarget(
                     cacheDir = getApplication<Application>().cacheDir,
-                    format = ready.exportFormat
+                    format = resolvedFormat
                 )
-                WallpaperExporter.writeBitmapToFile(exported, outFile, ready.exportFormat)
+                WallpaperExporter.writeBitmapToFile(exported, outFile, resolvedFormat)
                 progressTimer.cancel()
                 _exportState.value = ExportUiState.Idle
                 onReady(outFile, mime)

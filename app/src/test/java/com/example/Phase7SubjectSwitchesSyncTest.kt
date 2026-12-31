@@ -65,7 +65,7 @@ class Phase7SubjectSwitchesSyncTest {
             settingsRepo.resetDefaultLookToNone()
             settingsRepo.setAutoLookOnImport(true)
             settingsRepo.setSmartCrop(false)
-            settingsRepo.setExportFormat(ExportFormat.JPEG_95)
+            settingsRepo.setExportFormat(ExportFormat.AUTO)
             settingsRepo.setHaptics(true)
 
             val repo = ProjectRepository(context)

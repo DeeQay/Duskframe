@@ -76,7 +76,7 @@ class Round3Phase7CollapsiblePanelTest {
                 resetDefaultLookToNone()
                 setAutoLookOnImport(true)
                 setSmartCrop(false)
-                setExportFormat(ExportFormat.JPEG_95)
+                setExportFormat(ExportFormat.AUTO)
                 setHaptics(false)
             }
             ProjectRepository(ctx).apply {

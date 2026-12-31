@@ -59,7 +59,7 @@ sealed class EditorScreenState {
         val canRedo: Boolean = false,
         val hapticsEnabled: Boolean = true,
         val smartCropEnabled: Boolean = true,
-        val exportFormat: ExportFormat = ExportFormat.JPEG_95,
+        val exportFormat: ExportFormat = ExportFormat.AUTO,
         val faceBoxes: List<NormalizedRect> = emptyList(),
         val subjectCentroid: NormalizedPoint? = null,
         val subjectStatus: SubjectStatus = SubjectStatus.FINDING,

@@ -309,6 +309,40 @@ object WallpaperExporter {
             wm.setBitmap(bitmap, null, true, whichFlags)
         }
 
+    private val PNG_SIGNATURE = byteArrayOf(
+        0x89.toByte(), 0x50.toByte(), 0x4E.toByte(), 0x47.toByte(),
+        0x0D.toByte(), 0x0A.toByte(), 0x1A.toByte(), 0x0A.toByte()
+    )
+
+    fun detectSourceFormat(sourceFile: File): ExportFormat {
+        if (!sourceFile.exists() || !sourceFile.isFile) return ExportFormat.JPEG_95
+        val header = ByteArray(8)
+        val read = runCatching {
+            sourceFile.inputStream().use { input ->
+                var total = 0
+                while (total < header.size) {
+                    val n = input.read(header, total, header.size - total)
+                    if (n <= 0) break
+                    total += n
+                }
+                total
+            }
+        }.getOrDefault(0)
+
+        if (read == 8 && PNG_SIGNATURE.indices.all { header[it] == PNG_SIGNATURE[it] }) {
+            return ExportFormat.PNG
+        }
+        return ExportFormat.JPEG_95
+    }
+
+    fun resolveFormat(selectedFormat: ExportFormat, sourceFile: File?): ExportFormat {
+        return when (selectedFormat) {
+            ExportFormat.PNG -> ExportFormat.PNG
+            ExportFormat.JPEG_95 -> ExportFormat.JPEG_95
+            ExportFormat.AUTO -> if (sourceFile != null) detectSourceFormat(sourceFile) else ExportFormat.JPEG_95
+        }
+    }
+
     fun compressToStream(bitmap: Bitmap, format: ExportFormat, out: OutputStream) {
         val compressFormat = if (format == ExportFormat.PNG) Bitmap.CompressFormat.PNG else Bitmap.CompressFormat.JPEG
         val quality = if (format == ExportFormat.PNG) 100 else 95
@@ -429,7 +463,8 @@ object WallpaperExporter {
         return try {
             val outW = rendered.bitmap.width
             val outH = rendered.bitmap.height
-            val saved = saveToGalleryWithTimings(context, rendered.bitmap, format)
+            val resolvedFormat = resolveFormat(format, project.sourceFile)
+            val saved = saveToGalleryWithTimings(context, rendered.bitmap, resolvedFormat)
             FullExportResult(
                 uri = saved.uri,
                 outputWidth = outW,

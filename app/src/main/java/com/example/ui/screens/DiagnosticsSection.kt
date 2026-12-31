@@ -39,7 +39,6 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -74,7 +73,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.example.BuildConfig
 import com.example.R
 import com.example.diagnostics.CrashSummary
 import com.example.diagnostics.DiagnosticsModels
@@ -729,12 +727,10 @@ fun DiagnosticsCard(
     lastCrash: CrashSummary? = null,
     onCopyCrashLog: () -> Unit = {},
     onClearCrashLog: () -> Unit = {},
-    onTestCrash: () -> Unit = {},
     onRunDiagnostics: () -> Unit,
     onCopyReport: () -> Unit,
     onAnalyzePhoto: () -> Unit,
-    onCloseAnalysis: () -> Unit,
-    onLoadSynthetic: () -> Unit
+    onCloseAnalysis: () -> Unit
 ) {
     androidx.compose.runtime.SideEffect {
         if (SweepInstrumentationCounters.active) {
@@ -881,26 +877,6 @@ fun DiagnosticsCard(
                         if (isAnalyzingPhoto) stringResource(R.string.analyzing_photo)
                         else stringResource(R.string.analyze_photo)
                     )
-                }
-            }
-
-            OutlinedButton(
-                onClick = onLoadSynthetic,
-                modifier = Modifier.fillMaxWidth().testTag("btn_load_synthetic")
-            ) {
-                Icon(Icons.Default.Image, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.load_synthetic_photo))
-            }
-
-            if (BuildConfig.DEBUG) {
-                OutlinedButton(
-                    onClick = onTestCrash,
-                    modifier = Modifier.fillMaxWidth().testTag("btn_test_crash")
-                ) {
-                    Icon(Icons.Default.Error, contentDescription = null, tint = CoralError, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text(stringResource(R.string.test_crash), color = CoralError)
                 }
             }
 

@@ -79,7 +79,7 @@ class MainAndDialogsRobolectricTest {
             settingsRepo.resetDefaultLookToNone()
             settingsRepo.setAutoLookOnImport(true)
             settingsRepo.setSmartCrop(true)
-            settingsRepo.setExportFormat(ExportFormat.JPEG_95)
+            settingsRepo.setExportFormat(ExportFormat.AUTO)
             settingsRepo.setHaptics(true)
 
             val repo = ProjectRepository(context)
@@ -420,28 +420,31 @@ class MainAndDialogsRobolectricTest {
     fun `settings screen runs self test, loads synthetic photo, and deletes all projects`() {
         val app = ApplicationProvider.getApplicationContext<Application>()
         val repo = ProjectRepository(app)
-        runBlocking { repo.deleteAllProjects() }
+        runBlocking {
+            repo.deleteAllProjects()
+            val bmp = SyntheticPhotoGenerator.generateTestPhoto(120, 160)
+            try {
+                repo.createProjectFromBitmap(bmp, Look.NEUTRAL, BuiltInPresets.NONE.id)
+            } finally {
+                bmp.recycle()
+            }
+        }
 
         val vm = com.example.ui.SettingsViewModel(app)
-        var openedProjectId: String? = null
         composeRule.setContent {
             com.example.ui.theme.VignetteWallTheme {
                 com.example.ui.screens.SettingsScreen(
                     onBack = {},
-                    onOpenProject = { openedProjectId = it },
+                    onOpenProject = {},
                     viewModel = vm
                 )
             }
         }
         composeRule.waitForIdle()
 
-        // Synthetic photo button creates project and emits openProjectEvent
-        composeRule.onNodeWithTag("btn_load_synthetic").performScrollTo().performClick()
-        composeRule.waitUntil(timeoutMillis = 5000) {
-            shadowOf(Looper.getMainLooper()).idle()
-            openedProjectId != null
-        }
-        assertNotNull(openedProjectId)
+        // Removed debug/test buttons must not be displayed
+        composeRule.onNodeWithTag("btn_load_synthetic").assertDoesNotExist()
+        composeRule.onNodeWithTag("btn_test_crash").assertDoesNotExist()
 
         composeRule.onNodeWithTag("btn_run_diagnostics").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("btn_run_self_test").assertDoesNotExist()

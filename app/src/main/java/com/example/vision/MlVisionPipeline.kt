@@ -4,6 +4,8 @@ import android.content.Context
 import android.graphics.Bitmap
 import com.example.model.NormalizedPoint
 import com.example.model.NormalizedRect
+import com.google.android.gms.common.Feature
+import com.google.android.gms.common.api.OptionalModuleApi
 import com.google.android.gms.common.moduleinstall.InstallStatusListener
 import com.google.android.gms.common.moduleinstall.ModuleInstall
 import com.google.android.gms.common.moduleinstall.ModuleInstallRequest
@@ -147,50 +149,52 @@ object MlVisionPipeline {
         return SubjectSegmentation.getClient(options)
     }
 
+    // Matches SubjectSegmenter.getOptionalFeatures() without creating a MobileVisionBase client,
+    // which otherwise eagerly triggers ModelResource.load() and logs MlKitException before download completes.
+    internal val subjectModuleApi = OptionalModuleApi {
+        arrayOf(Feature("mlkit.segmentation.subject", 1L))
+    }
+
     private val defaultBackend = object : SubjectSegmentationBackend {
         override suspend fun isSubjectModuleAvailable(context: Context): Boolean? {
-            return subjectSegmenterPool.acquire().use { lease ->
-                runCatching {
-                    val moduleInstall = ModuleInstall.getClient(context.applicationContext)
-                    moduleInstall.areModulesAvailable(lease.client).await().areModulesAvailable()
-                }.getOrNull()
-            }
+            return runCatching {
+                val moduleInstall = ModuleInstall.getClient(context.applicationContext)
+                moduleInstall.areModulesAvailable(subjectModuleApi).await().areModulesAvailable()
+            }.getOrNull()
         }
 
         override suspend fun installSubjectModuleAndAwait(context: Context): Boolean {
             val appContext = context.applicationContext
             val moduleInstall = ModuleInstall.getClient(appContext)
             var listener: InstallStatusListener? = null
-            return subjectSegmenterPool.acquire().use { lease ->
-                try {
-                    suspendCancellableCoroutine { cont ->
-                        val statusListener = InstallStatusListener { update ->
-                            when (update.installState) {
-                                InstallState.STATE_COMPLETED -> if (cont.isActive) cont.resume(true)
-                                InstallState.STATE_FAILED,
-                                InstallState.STATE_CANCELED -> if (cont.isActive) cont.resume(false)
-                                else -> Unit
+            return try {
+                suspendCancellableCoroutine { cont ->
+                    val statusListener = InstallStatusListener { update ->
+                        when (update.installState) {
+                            InstallState.STATE_COMPLETED -> if (cont.isActive) cont.resume(true)
+                            InstallState.STATE_FAILED,
+                            InstallState.STATE_CANCELED -> if (cont.isActive) cont.resume(false)
+                            else -> Unit
+                        }
+                    }
+                    listener = statusListener
+                    val request = ModuleInstallRequest.newBuilder()
+                        .addApi(subjectModuleApi)
+                        .setListener(statusListener)
+                        .build()
+                    moduleInstall.installModules(request)
+                        .addOnSuccessListener { response ->
+                            if (response.areModulesAlreadyInstalled() && cont.isActive) {
+                                cont.resume(true)
                             }
                         }
-                        listener = statusListener
-                        val request = ModuleInstallRequest.newBuilder()
-                            .addApi(lease.client)
-                            .setListener(statusListener)
-                            .build()
-                        moduleInstall.installModules(request)
-                            .addOnSuccessListener { response ->
-                                if (response.areModulesAlreadyInstalled() && cont.isActive) {
-                                    cont.resume(true)
-                                }
-                            }
-                            .addOnFailureListener {
-                                if (cont.isActive) cont.resume(false)
-                            }
-                    }
-                } finally {
-                    // Only unregisters our observer; Play Services continues installing in background if in flight.
-                    listener?.let { runCatching { moduleInstall.unregisterListener(it) } }
+                        .addOnFailureListener {
+                            if (cont.isActive) cont.resume(false)
+                        }
                 }
+            } finally {
+                // Only unregisters our observer; Play Services continues installing in background if in flight.
+                listener?.let { runCatching { moduleInstall.unregisterListener(it) } }
             }
         }
 

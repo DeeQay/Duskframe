@@ -171,6 +171,12 @@ fun SettingsScreen(
                             modifier = Modifier.padding(top = 6.dp)
                         ) {
                             FilterChip(
+                                selected = settings.exportFormat == ExportFormat.AUTO,
+                                onClick = { viewModel.setExportFormat(ExportFormat.AUTO) },
+                                label = { Text(stringResource(R.string.format_auto)) },
+                                modifier = Modifier.testTag("chip_format_auto")
+                            )
+                            FilterChip(
                                 selected = settings.exportFormat == ExportFormat.JPEG_95,
                                 onClick = { viewModel.setExportFormat(ExportFormat.JPEG_95) },
                                 label = { Text(stringResource(R.string.format_jpeg_95)) },
@@ -237,7 +243,6 @@ fun SettingsScreen(
                         viewModel.showMessage(crashCopiedMsg)
                     },
                     onClearCrashLog = { viewModel.clearLastCrash() },
-                    onTestCrash = { throw RuntimeException("Test crash triggered from Diagnostics") },
                     onRunDiagnostics = { viewModel.runDiagnostics(previewHost) },
                     onCopyReport = {
                         val screenSize = ScreenMetrics.getPortraitScreenSize(context)
@@ -249,8 +254,7 @@ fun SettingsScreen(
                     onAnalyzePhoto = {
                         analyzePhotoLauncher.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly))
                     },
-                    onCloseAnalysis = { viewModel.clearPhotoAnalysis() },
-                    onLoadSynthetic = { viewModel.loadSyntheticTestPhoto() }
+                    onCloseAnalysis = { viewModel.clearPhotoAnalysis() }
                 )
             }
 

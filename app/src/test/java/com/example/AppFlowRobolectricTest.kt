@@ -58,7 +58,7 @@ class AppFlowRobolectricTest {
             settingsRepo.resetDefaultLookToNone()
             settingsRepo.setAutoLookOnImport(true)
             settingsRepo.setSmartCrop(true)
-            settingsRepo.setExportFormat(ExportFormat.JPEG_95)
+            settingsRepo.setExportFormat(ExportFormat.AUTO)
             settingsRepo.setHaptics(true)
             val projectRepo = ProjectRepository(context)
             projectRepo.deleteAllProjects()
@@ -261,7 +261,8 @@ class AppFlowRobolectricTest {
         composeRule.onNodeWithTag("btn_run_diagnostics").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("btn_run_self_test").assertDoesNotExist()
         composeRule.onNodeWithTag("btn_run_perf_tests").assertDoesNotExist()
-        composeRule.onNodeWithTag("btn_load_synthetic").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("btn_load_synthetic").assertDoesNotExist()
+        composeRule.onNodeWithTag("btn_test_crash").assertDoesNotExist()
     }
 
     @Test

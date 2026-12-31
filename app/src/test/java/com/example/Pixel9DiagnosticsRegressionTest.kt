@@ -788,8 +788,7 @@ class Pixel9DiagnosticsRegressionTest {
                 onRunDiagnostics = {},
                 onCopyReport = {},
                 onAnalyzePhoto = {},
-                onCloseAnalysis = {},
-                onLoadSynthetic = {}
+                onCloseAnalysis = {}
             )
         }
         composeRule.onNodeWithText(cleanCheck.detail).assertIsDisplayed()
@@ -875,8 +874,7 @@ class Pixel9DiagnosticsRegressionTest {
                 onRunDiagnostics = {},
                 onCopyReport = {},
                 onAnalyzePhoto = {},
-                onCloseAnalysis = {},
-                onLoadSynthetic = {}
+                onCloseAnalysis = {}
             )
         }
         composeRule.onNodeWithText(summaryLine).assertIsDisplayed()
@@ -978,8 +976,7 @@ class Pixel9DiagnosticsRegressionTest {
                 onRunDiagnostics = {},
                 onCopyReport = {},
                 onAnalyzePhoto = {},
-                onCloseAnalysis = {},
-                onLoadSynthetic = {}
+                onCloseAnalysis = {}
             )
         }
         composeRule.onNodeWithText("Performance & Stress Tests (1/1 PASS)").assertIsDisplayed()

@@ -21,6 +21,7 @@ private val Context.settingsDataStore: DataStore<Preferences> by preferencesData
 )
 
 enum class ExportFormat {
+    AUTO,
     JPEG_95,
     PNG
 }
@@ -30,7 +31,7 @@ data class AppSettings(
     val defaultLookName: String = "None",
     val autoLookOnImport: Boolean = true,
     val smartCrop: Boolean = true,
-    val exportFormat: ExportFormat = ExportFormat.JPEG_95,
+    val exportFormat: ExportFormat = ExportFormat.AUTO,
     val haptics: Boolean = true
 )
 
@@ -54,7 +55,7 @@ class SettingsRepository(private val context: Context) {
             Look.NEUTRAL
         }
         val formatName = prefs[Keys.EXPORT_FORMAT]
-        val format = ExportFormat.entries.firstOrNull { it.name == formatName } ?: ExportFormat.JPEG_95
+        val format = ExportFormat.entries.firstOrNull { it.name == formatName } ?: ExportFormat.AUTO
         AppSettings(
             defaultLook = parsedLook,
             defaultLookName = prefs[Keys.DEFAULT_LOOK_NAME] ?: "None",

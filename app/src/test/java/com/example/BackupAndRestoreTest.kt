@@ -120,6 +120,28 @@ class BackupAndRestoreTest {
         assertEquals(BuiltInPresets.ALL, repo.getAllPresets())
     }
 
+    private fun resetSettingsDataStoreSingleton() {
+        val repoKtClass = Class.forName("com.example.data.SettingsRepositoryKt")
+        val delegateField = repoKtClass.getDeclaredField("settingsDataStore\$delegate").apply {
+            isAccessible = true
+        }
+        val delegate = delegateField.get(null) ?: return
+        val instanceField = delegate.javaClass.getDeclaredField("INSTANCE").apply {
+            isAccessible = true
+        }
+        instanceField.set(delegate, null)
+    }
+
+    @org.junit.Before
+    fun resetDataStoreBefore() {
+        resetSettingsDataStoreSingleton()
+    }
+
+    @org.junit.After
+    fun resetDataStoreAfter() {
+        resetSettingsDataStoreSingleton()
+    }
+
     @Test
     fun `corrupt settings datastore falls back to default AppSettings without crash`() = runBlocking {
         val ctx = ApplicationProvider.getApplicationContext<Context>()

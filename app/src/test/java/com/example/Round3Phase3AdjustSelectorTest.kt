@@ -92,7 +92,7 @@ class Round3Phase3AdjustSelectorTest {
             settingsRepo.resetDefaultLookToNone()
             settingsRepo.setAutoLookOnImport(true)
             settingsRepo.setSmartCrop(true)
-            settingsRepo.setExportFormat(ExportFormat.JPEG_95)
+            settingsRepo.setExportFormat(ExportFormat.AUTO)
             settingsRepo.setHaptics(false)
 
             val repo = ProjectRepository(ctx)

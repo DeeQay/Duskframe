@@ -113,7 +113,7 @@ class Phase1CrashCaptureRobolectricTest {
         }
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("last_crash_card").assertDoesNotExist()
-        composeRule.onNodeWithTag("btn_test_crash").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("btn_test_crash").assertDoesNotExist()
 
         // Simulate a saved crash log and refresh ViewModel as on restart
         CrashReporter.writeCrashReport(
